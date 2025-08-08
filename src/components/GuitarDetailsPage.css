@@ -1,0 +1,321 @@
+.guitar-details-page {
+  background: #fff;
+  min-height: 100vh;
+  font-family: 'Satoshi', sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+.guitar-header-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 24px 40px 0 60px;
+  box-sizing: border-box;
+}
+.guitar-header-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+.guitar-header-logo-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 160px;
+}
+.guitar-header-logo {
+  width: 32px;
+  height: 32px;
+}
+.guitar-header-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #222;
+  letter-spacing: 1px;
+  text-align: center;
+  width: 100%;
+}
+.guitar-back-list {
+  color: #222;
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-align: left;
+  margin-top: 5px;
+  margin-bottom: 9px;
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+    margin-left: 110px;
+}
+.guitar-back-list:before {
+  content: '←';
+  display: inline-block;
+  margin-right: 4px;
+}
+.guitar-back-list:hover {
+  color: #ff6a00;
+}
+.guitar-hero {
+  width: 100%;
+  padding: 20px 40px 0 60px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+  overflow: visible;
+  isolation: isolate;
+  box-sizing: border-box;
+  gap: 40px;
+  margin: 0;
+  min-height: 350px; /* Adjusted to match the orange background better */
+}
+.guitar-hero-text {
+  flex: 0 1 40%;
+  text-align: left;
+  z-index: 2;
+  padding-top: 130px;
+  margin-left: 350px;
+}
+.guitar-hero-text h1 {
+  font-size: 4rem;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+.guitar-hero-bg {
+  position: relative;
+  flex: 0 1 50%;
+  height: 380px;
+  margin-top: -30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+.guitar-hero-image {
+  position: relative;
+  max-width: 80%;
+  height: auto;
+  max-height: 250px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  z-index: 2;
+}
+.guitar-tabs-bar {
+  max-width: 800px;
+  margin: 240px auto 0 auto; /* Raised tabs higher */
+  display: flex;
+  justify-content: flex-start;
+  border-bottom: none;
+  gap: 32px;
+  position: relative;
+  z-index: 3;
+}
+.guitar-tabs-bar::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -2px;
+  width: 100vw; /* full viewport width */
+  border-bottom: 2px solid #eee; /* gray line */
+  pointer-events: none;
+  z-index: 0;
+}
+.guitar-tabs-bar::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -2px;
+  width: 100vw; /* full viewport width */
+  height: 2px;
+  background: linear-gradient(to right, #ff6a00 50%, transparent 50%);
+  pointer-events: none;
+  z-index: 1;
+}
+.guitar-tabs-bar.active-musicians::before {
+  background: linear-gradient(to right, transparent 50%, #ff6a00 50%);
+}
+.guitar-tab {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #888;
+  padding: 0 28px 8px 28px;
+  cursor: pointer;
+  border: none;
+  background: none;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border 0.2s;
+}
+.guitar-tab.active {
+  color: #ff6a00;
+  border-bottom: 2px solid transparent; /* handled by the orange bar */
+}
+.guitar-tab-content {
+  max-width: 1000px;
+  margin: 8px auto 0 auto;
+  min-height: 280px;
+  position: relative;
+  z-index: 3;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+}
+.guitar-specs-content {
+  color: #222;
+}
+.guitar-description {
+  font-size: 1.3rem;
+  color: #555;
+  margin-bottom: 50px;
+  margin-top: 30px;
+}
+.guitar-specs-list {
+  list-style: disc inside;
+  color: #555;
+  font-size: 1.3rem;
+  margin: 0;
+  padding: 30px 30px 100px 0px;
+}
+.guitar-musicians-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.guitar-musicians-list {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+.guitar-musician-card {
+  background: #FFEFE8;
+  border-radius: 0px;
+  padding: 18px 18px 12px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 480px;
+  max-width: 720px;
+  width: 100%;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.0);
+}
+.guitar-musician-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 0px;
+  margin-bottom: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+.guitar-musician-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 4px;
+  text-align: center;
+}
+.guitar-musician-bands {
+  font-size: 0.98rem;
+  color: #888;
+  text-align: center;
+}
+.guitar-musicians-pagination {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 8px;
+}
+.guitar-musicians-pagination button {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: #eee;
+  cursor: pointer;
+  transition: background 0.2s;
+  padding: 0;
+}
+.guitar-musicians-pagination button.active {
+  background: #ff6a00;
+}
+@media (max-width: 900px) {
+  .guitar-header-bar {
+    padding: 20px 20px 0 20px;
+  }
+  .guitar-hero {
+    padding: 20px 20px 0 20px;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .guitar-hero-text {
+    flex: 1 1 100%;
+    padding-top: 20px;
+  }
+  .guitar-hero-text h1 {
+    font-size: 2.2rem;
+  }
+  .guitar-hero-bg {
+    flex: 1 1 100%;
+    height: 200px;
+    margin-top: 0;
+    border-radius: 0 0 0 50px;
+  }
+  .guitar-hero-image {
+    max-height: 180px;
+    width: 90%;
+  }
+  .guitar-tabs-bar {
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .guitar-tab-content {
+    min-height: 120px;
+  }
+  .guitar-musicians-list {
+    gap: 12px;
+  }
+  .guitar-musician-card {
+    min-width: 220px;
+    max-width: 280px;
+    padding: 12px 10px 12px 10px;
+  }
+  .guitar-musician-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    height: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .guitar-header-bar {
+    padding: 20px 15px 0 15px;
+  }
+  .guitar-header-left {
+    gap: 8px;
+  }
+  .guitar-back-list {
+    font-size: 0.9rem;
+  }
+  .guitar-hero {
+    padding: 20px 15px 15px 15px;
+  }
+  .guitar-hero-text h1 {
+    font-size: 1.8rem;
+  }
+  .guitar-hero-bg {
+    height: 150px;
+    margin-top: 0;
+    border-radius: 0 0 0 30px;
+  }
+  .guitar-hero-image {
+    max-height: 130px;
+  }
+}
+

@@ -1,0 +1,53 @@
+.header-bar {
+  width: 100%;
+  background: #fff;
+  border-bottom: 1px solid #f2f2f2;
+  padding: 0;
+  font-family: 'Satoshi', sans-serif;
+}
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 25px 40px 15px 60px;
+  box-sizing: border-box;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.header-logo-link {
+  display: flex;
+  align-items: center;
+}
+.header-logo {
+  width: 32px;
+  height: 32px;
+}
+.header-title {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #ff6a00;
+  letter-spacing: 1px;
+}
+.header-right {
+  display: flex;
+  align-items: center;
+}
+.header-user-icon {
+  width: 36px;
+  height: 36px;
+  background-color: #f0f0f0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.user-initial {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+}

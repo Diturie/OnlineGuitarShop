@@ -1,0 +1,127 @@
+.browse-buy-section {
+  background: #fff;
+  padding: 80px 0 80px 0;
+  font-family: 'Satoshi', sans-serif;
+}
+
+.browse-buy-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+  gap: 120px;
+}
+
+.browse-buy-text {
+  flex: 0 0 45%;
+  text-align: left;
+  margin-top: 0;
+  max-width: 700px;
+  order: 1;
+}
+
+.browse-buy-text h2 {
+  font-size: 3.5rem;
+  font-weight: 300;
+  color: #222;
+  margin-bottom: 24px;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.browse-buy-title-custom {
+  font-family: 'Satoshi', sans-serif;
+  font-size: 3.8rem;
+  font-weight: 300;
+  color: #121212;
+  margin-bottom: 32px;
+  line-height: 1.3;
+  text-align: left;
+}
+
+/* This applies to all lines to ensure they start on a new row */
+.browse-buy-title-custom > span {
+  display: block;
+  line-height: 1.4;
+}
+
+/* This targets only "favorite guitars" to make it orange */
+.browse-buy-title-custom .highlight {
+  color: #ff6a00;
+}
+
+.browse-buy-text .highlight {
+  color: #ff6a00;
+}
+
+.browse-buy-badges {
+  display: flex;
+  gap: 20px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+  margin-bottom: 0;
+}
+
+/* These styles handle the indentation for each line */
+.browse-buy-title-custom .shifted-1 {
+  margin-left: 28px;
+}
+
+.browse-buy-title-custom .shifted-2 {
+  margin-left: 100px;
+}
+.store-badge {
+  height: 60px;
+  width: auto;
+  background: none;
+  box-shadow: none;
+  display: block;
+  object-fit: contain; /* Ensure image scales correctly */
+  opacity: 1;
+  border: none;
+  cursor: pointer;
+  margin-top: 40px;
+}
+.browse-buy-phones-ellipse-wrapper {
+  position: relative;
+  flex: 0 0 55%;
+  display: flex;
+  align-items: center; /* center photos vertically */
+  justify-content: center;
+  min-width: 550px;
+  min-height: 550px;
+  margin-top: 0; /* remove top margin */
+  order: 2; /* place phones on the right */
+}
+.ellipse-bg-img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 650px;
+  height: 450px;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+.phone-mockup {
+  position: relative;
+  z-index: 2;
+  height: 650px; /* make phone images bigger */
+  width: auto;
+  border-radius: 16px; /* add rounded corners */
+  background: none !important;
+  box-shadow: none; /* remove box shadow */
+  transition: none;
+  display: block;
+}
+.phone-mockup.left {
+  margin-right: -70px;
+  margin-top: -30px;
+}
+.phone-mockup.right {
+  margin-left: -30px;
+  margin-bottom: -70px;
+}
