@@ -5,6 +5,7 @@ import Footer from './Footer';
 import './GuitarDetailsPage.css';
 import brandBackgroundSvg from '../assets/images/brand-background.svg';
 
+// Type definitions for guitar specifications and musician data
 interface Specs {
   bodyWood: string;
   neckWood: string;
@@ -30,6 +31,7 @@ interface Model {
   musicians: Musician[];
 }
 
+// Component to display detailed information about a specific guitar model
 const GuitarDetailsPage: React.FC = () => {
   const { brandId, modelId } = useParams<{ brandId: string; modelId: string }>();
   const navigate = useNavigate();
@@ -38,6 +40,7 @@ const GuitarDetailsPage: React.FC = () => {
   const [tab, setTab] = useState<'specs' | 'musicians'>('specs');
   const [musicianPage, setMusicianPage] = useState(0);
 
+  // Fetch guitar model details on component mount
   useEffect(() => {
     fetch('https://graphql-api-brown.vercel.app/api/graphql', {
       method: 'POST',
@@ -50,6 +53,7 @@ const GuitarDetailsPage: React.FC = () => {
       .then(res => setModel(res.data.findUniqueModel));
   }, [brandId, modelId]);
 
+  // Pagination for musicians display
   const musicians = model?.musicians || [];
   const musiciansPerPage = 2;
   const totalMusicianPages = Math.ceil(musicians.length / musiciansPerPage);
@@ -57,6 +61,7 @@ const GuitarDetailsPage: React.FC = () => {
 
   return (
     <div className="guitar-details-page">
+      {/* Header with navigation and brand info */}
       <div className="guitar-header-bar">
         <div className="guitar-header-left">
           <div className="guitar-back-list" onClick={() => navigate(-1)}>{t('backToList')}</div>
@@ -66,8 +71,10 @@ const GuitarDetailsPage: React.FC = () => {
           </div>
         </div>
       </div>
+      
+      {/* Hero section with guitar image and name */}
       <div className="guitar-hero">
-        {/* Orange background with guitar image */}
+        {/* Background decorative element */}
         <div style={{
           position: 'absolute',
           top: -120,
@@ -94,6 +101,7 @@ const GuitarDetailsPage: React.FC = () => {
                /* Remove white space at top */
             }}
           />
+          {/* Guitar image positioned on the right */}
           {model?.image && (
             <div style={{ 
               position: 'absolute', 
@@ -122,15 +130,21 @@ const GuitarDetailsPage: React.FC = () => {
           )}
         </div>
         
+        {/* Guitar name display */}
         <div className="guitar-hero-text" style={{ position: 'relative', zIndex: 2 }}>
           <h1>{model?.name}</h1>
         </div>
       </div>
+      
+      {/* Tab navigation for specifications and musicians */}
       <div className={`guitar-tabs-bar ${tab === 'musicians' ? 'active-musicians' : 'active-specs'}`}>
         <div className={`guitar-tab${tab === 'specs' ? ' active' : ''}`} onClick={() => setTab('specs')}>{t('specification')}</div>
         <div className={`guitar-tab${tab === 'musicians' ? ' active' : ''}`} onClick={() => setTab('musicians')}>{t('whoPlaysIt')}</div>
       </div>
+      
+      {/* Tab content area */}
       <div className="guitar-tab-content">
+        {/* Specifications tab content */}
         {tab === 'specs' && model && (
           <div className="guitar-specs-content">
             <div className="guitar-description">{model.description}</div>
@@ -145,6 +159,8 @@ const GuitarDetailsPage: React.FC = () => {
             </ul>
           </div>
         )}
+        
+        {/* Musicians tab content */}
         {tab === 'musicians' && (
           <div className="guitar-musicians-content">
             <div className="guitar-musicians-list">
@@ -158,6 +174,7 @@ const GuitarDetailsPage: React.FC = () => {
                 </div>
               ))}
             </div>
+            {/* Musicians pagination */}
             {totalMusicianPages > 1 && (
               <div className="guitar-musicians-pagination">
                 {Array.from({ length: totalMusicianPages }).map((_, i) => (

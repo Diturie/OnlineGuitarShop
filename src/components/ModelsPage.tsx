@@ -5,6 +5,7 @@ import Footer from './Footer';
 import './ModelsPage.css';
 import brandBackgroundSvg from '../assets/images/brand-background.svg';
 
+// Type definitions for guitar models and brands
 interface Model {
   id: string;
   name: string;
@@ -20,6 +21,7 @@ interface Brand {
 
 const PAGE_SIZE = 8;
 
+// Component to display guitar models for a specific brand with filtering and pagination
 const ModelsPage: React.FC = () => {
   const { brandId } = useParams<{ brandId: string }>();
   const navigate = useNavigate();
@@ -32,6 +34,7 @@ const ModelsPage: React.FC = () => {
   const [types, setTypes] = useState<string[]>([]);
   const [page, setPage] = useState(1);
 
+  // Fetch brand information and models on component mount
   useEffect(() => {
     // Fetch brand info
     fetch('https://graphql-api-brown.vercel.app/api/graphql', {
@@ -60,6 +63,7 @@ const ModelsPage: React.FC = () => {
       });
   }, [brandId]);
 
+  // Filter models based on search and type selection
   useEffect(() => {
     let filtered = models;
     if (search) {
@@ -79,7 +83,7 @@ const ModelsPage: React.FC = () => {
   const firstRow = pagedModels.slice(0, 4);
   const secondRow = pagedModels.length > 4 ? pagedModels.slice(4) : [];
 
-  // Pagination controls (show up to 7 page numbers, with ...)
+  // Generate pagination numbers with ellipsis for large page counts
   const getPageNumbers = () => {
     const pages = [];
     if (totalPages <= 7) {
@@ -96,14 +100,15 @@ const ModelsPage: React.FC = () => {
     return pages;
   };
 
+  // Navigate to guitar details page
   const handleModelClick = (modelId: string) => {
     navigate(`/brand/${brandId}/model/${modelId}`);
   };
 
   return (
     <div className="models-page">
-      {/* Full-width orange background image at the top */}
-      <div style={{
+      {/* Background decorative image */}
+      <div className="models-top-bg" style={{
         position: 'absolute',
         top: 0,
         right: 0,
@@ -115,18 +120,16 @@ const ModelsPage: React.FC = () => {
         <img 
           src={brandBackgroundSvg} 
           alt="Brand Background" 
+          className="models-top-bg-image"
           style={{
             position: 'absolute',
             top: 0,
-            right: 0,
-            height: '100%',
-            width: '672px',
-            objectFit: 'cover',
-            borderRadius: '0 0 0 120px'
+            right: 0
           }}
         />
       </div>
       
+      {/* Header with navigation and brand info */}
       <div className="models-header-bar" style={{ position: 'relative', zIndex: 1 }}>
         <div className="models-header-left">
           <div className="models-back-home" onClick={() => navigate('/')}>{t('backToHome')}</div>
@@ -136,33 +139,44 @@ const ModelsPage: React.FC = () => {
           </div>
         </div>
       </div>
+      
+      {/* Hero section with brand name and description */}
       <div className="models-hero" style={{ position: 'relative', zIndex: 1 }}>
         <div className="models-hero-text">
           <h1>
-            <span style={{ color: '#222' }}>Play like a </span>
-            <span className="highlight">Rock star</span>
+            {t('playLikeRockstar')}
           </h1>
           <p>{t('playLikeRockstarDesc')}</p>
         </div>
         <div className="models-hero-bg" style={{ background: 'none' }}>
-          <span className="models-hero-brand" style={{ 
-            position: 'absolute', 
-            zIndex: 2,
-            top: '10px',
-            right: '180px',
-            transform: 'none',
-            textAlign: 'left',
-            color: '#666',
-            fontSize: '6.3rem',
-            fontFamily: "'Staatliches', 'Bebas Neue', 'Satoshi', sans-serif",
-            width: 'auto'
-          }}>{brand?.name}</span>
+          {/* Brand name displayed vertically */}
+          <div className="models-hero-brand">
+            {brand?.name?.split(' ').map((word, index) => (
+              <span key={index}>{word}</span>
+            ))}
+          </div>
         </div>
       </div>
-      <div className="models-selection-title" style={{ textAlign: 'right', marginRight: 40 }}>
-        {t('checkOutSelection').split('Selection')[0]}
-        <span className="orange">Selection</span>
+      
+            
+      {/* Section title (above filters) */}
+      <div className="models-selection-title" style={{ textAlign: 'right', marginRight: 20 }}>
+        {(() => {
+          const fullText = t('checkOutSelection');
+          const words = fullText.split(' ');
+          const lastWord = words[words.length - 1];
+          const beforeLastWord = words.slice(0, -1).join(' ');
+          
+          return (
+            <>
+              {beforeLastWord && <span>{beforeLastWord} </span>}
+              <span className="orange">{lastWord}</span>
+            </>
+          );
+        })()}
       </div>
+            
+      {/* Filter and search controls */}
       <div className="models-filters">
         <div style={{ position: 'relative', display: 'inline-block' }}>
           <span className="material-icons models-filter-icon">filter_list</span>
@@ -182,6 +196,8 @@ const ModelsPage: React.FC = () => {
           />
         </div>
       </div>
+
+      {/* Models grid display */}
       <div className="models-frame">
         <div className="models-list-row">
           {firstRow.map(model => (
@@ -204,6 +220,8 @@ const ModelsPage: React.FC = () => {
           </div>
         )}
       </div>
+      
+      {/* Pagination controls and results count */}
       <div className="models-pagination-bar">
         <div className="models-results-count">
           {t('showingResults')} {pagedModels.length} {t('from')} <span className="models-results-total">{totalResults}</span>

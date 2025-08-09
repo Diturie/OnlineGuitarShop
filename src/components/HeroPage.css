@@ -1,3 +1,4 @@
+/* Hero section main container */
 .hero-section {
   width: 100%;
   max-width: 100%;
@@ -10,6 +11,8 @@
   padding-top: 0;
   margin: 0;
 }
+
+/* Header bar with logo and brand name */
 .hero-header-bar {
   display: flex;
   align-items: center;
@@ -21,16 +24,22 @@
   box-sizing: border-box;
   margin-left: 127px;
 }
+
+/* Logo styling */
 .hero-header-logo {
   width: 32px;
   height: 32px;
 }
+
+/* Brand title styling */
 .hero-header-title {
   font-size: 1.5rem;
   font-weight: 400;
   color: #121212;
   letter-spacing: 1px;
 }
+
+/* Main content area */
 .hero-content {
    display: flex;
   align-items: flex-start;
@@ -41,11 +50,24 @@
   padding: 170px 40px 0 80px; /* Increased top and left padding */
   box-sizing: border-box;
 }
+
+/* Ensure background hero image can be controlled via CSS even if inline styles exist */
+.hero-section img[alt="Guitar"] {
+  height: 100% !important;
+  width: 45% !important;
+  object-fit: cover !important;
+  border-radius: 30px 0 0 30px !important;
+  right: 0 !important;
+}
+
+/* Text content container */
 .hero-text {
   flex: 0 1 50%;
   text-align: left;
   padding-top: 80px;
 }
+
+/* Main heading styling */
 .hero-text h1 {
   font-size: 4rem;
   font-weight: 700;
@@ -55,10 +77,14 @@
   margin-top: -20px; /* Moves the h1 up */
   margin-left: 100px; /* Moves the h1 to the right */
 }
+
+/* Highlight color for emphasis */
 .hero-text .highlight {
   color: #ff6a00;
  
 }
+
+/* Subtitle text styling */
 .hero-subtext {
   font-size: 1.4rem;
   color: #888;
@@ -68,6 +94,7 @@
  margin-left: 100px;
 }
 
+/* Hero image container */
 .hero-image-container {
   position: absolute;
   top: 0;
@@ -81,6 +108,7 @@
   z-index: 0;
 }
 
+/* Hero image styling */
 .hero-image {
   max-width: 100%;
   height: auto;
@@ -89,30 +117,245 @@
   object-fit: cover;
 }
 
+/* Small laptops (1280px–1535px) */
+@media (min-width: 1280px) and (max-width: 1535px) {
+  .hero-section { min-height: 640px; }
+  .hero-header-bar { padding: 60px 32px 0 56px; margin-left: 90px; }
+  .hero-header-logo { width: 30px; height: 30px; }
+  .hero-header-title { font-size: 1.4rem; }
+  .hero-content { padding: 140px 32px 0 64px; gap: 32px; }
+  .hero-text { padding-top: 60px; }
+  .hero-text h1 { font-size: 3.2rem; margin-left: 60px; }
+  .hero-subtext { font-size: 1.15rem; margin-left: 60px; }
+  .hero-section img[alt="Guitar"] { width: 38% !important; height: auto !important; object-fit: contain !important; border-radius: 24px 0 0 24px !important; }
+}
+
+/* Large desktops (1536px+) */
+@media (min-width: 1536px) {
+  .hero-section { min-height: 720px; }
+  .hero-header-bar { padding: 70px 40px 0 60px; margin-left: 120px; }
+  .hero-content { padding: 160px 40px 0 80px; gap: 40px; }
+  .hero-text h1 { font-size: 3.6rem; margin-left: 80px; }
+  .hero-subtext { font-size: 1.25rem; margin-left: 80px; }
+  .hero-section img[alt="Guitar"] { width: 36% !important; height: auto !important; object-fit: contain !important; border-radius: 30px 0 0 30px !important; }
+}
+
+/* Large tablets and small desktops */
+@media (max-width: 1200px) {
+  .hero-header-bar {
+    padding: 50px 30px 0 40px;
+    margin-left: 80px;
+  }
+  .hero-content {
+    padding: 120px 30px 0 60px;
+  }
+  .hero-text h1 {
+    font-size: 3.5rem;
+    margin-left: 60px;
+  }
+  .hero-subtext {
+    font-size: 1.2rem;
+    margin-left: 60px;
+  }
+}
+
+/* Laptops/tablets (<=1024px) */
+@media (max-width: 1024px) {
+  .hero-header-bar { padding: 46px 28px 0 36px; margin-left: 50px; }
+  .hero-content { padding: 110px 28px 0 50px; gap: 28px; }
+  .hero-text h1 { font-size: 3rem; margin-left: 40px; }
+  .hero-subtext { font-size: 1.1rem; margin-left: 40px; }
+  .hero-section img[alt="Guitar"] { width: 42% !important; height: auto !important; object-fit: contain !important; }
+}
+
+/* Tablets */
 @media (max-width: 900px) {
+  .hero-section {
+    min-height: 600px;
+    flex-direction: column;
+    position: relative;
+  }
+  .hero-header-bar {
+    padding: 30px 20px 0 20px;
+    margin-left: 0;
+    justify-content: flex-start;
+    order: 1; /* Header comes first */
+    position: relative;
+    z-index: 3;
+  }
   .hero-content {
     flex-direction: column;
     gap: 24px;
     padding: 20px 20px 0 20px;
-  }
-  .hero-header-bar {
-    padding: 24px 20px 0 20px;
-  }
-  .hero-image-container {
-    justify-content: center;
-    flex: 0 1 100%;
+    text-align: left; /* left align text on phones */
+    order: 2; /* Content comes after header */
+    position: relative;
+    z-index: 3;
   }
   .hero-text {
     flex: 0 1 100%;
+    text-align: left; /* left align text on phones */
+    padding-top: 20px;
+    order: 1; /* Text comes before image */
   }
   .hero-text h1 {
-    font-size: 2.5rem;
+    font-size: 2.8rem;
+    margin-left: 0;
+    margin-top: 0;
   }
   .hero-subtext {
     font-size: 1.1rem;
+    margin-left: 0;
+  }
+  /* Shrink and keep the hero image to the right to avoid overlapping text */
+  .hero-section img[alt="Guitar"] {
+    width: 40% !important;
+    height: auto !important;
+    top: 0 !important;
+    right: 0 !important;
+    opacity: 0.9;
+  }
+  .hero-image-container {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: flex-start;
+    order: 2; /* Image comes after text */
+    z-index: 1;
   }
   .hero-image {
     max-width: 280px;
+    border-radius: 20px;
+    position: relative;
+    top: 200px; /* Push image down below text */
+  }
+}
+
+/* Tablets portrait (<=768px) */
+@media (max-width: 768px) {
+  .hero-header-bar { padding: 26px 18px 0 18px; margin-left: 0; }
+  .hero-content { padding: 18px; gap: 20px; }
+  .hero-text h1 { font-size: 2.4rem; margin-left: 0; }
+  .hero-subtext { font-size: 1.05rem; margin-left: 0; }
+  .hero-section img[alt="Guitar"] { width: 38% !important; }
+}
+
+/* Mobile devices */
+@media (max-width: 600px) {
+  .hero-section {
+    min-height: 500px;
+    padding: 0 0 20px 0;
+    flex-direction: column;
+    position: relative;
+  }
+  .hero-header-bar {
+    padding: 20px 15px 0 15px;
+    order: 1; /* Header comes first */
+    position: relative;
+    z-index: 3;
+    justify-content: flex-start;
+  }
+  .hero-header-logo {
+    width: 28px;
+    height: 28px;
+  }
+  .hero-header-title {
+    font-size: 1.3rem;
+  }
+  .hero-content {
+    padding: 20px 15px 0 15px;
+    gap: 16px;
+    order: 2; /* Content comes after header */
+    position: relative;
+    z-index: 3;
+    text-align: left;
+  }
+  .hero-text {
+    order: 1; /* Text comes before image */
+    text-align: left;
+  }
+  .hero-text h1 {
+    font-size: 2.2rem;
+    line-height: 1.1;
+  }
+  .hero-subtext {
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  /* Minimize hero image further on small phones */
+  .hero-section img[alt="Guitar"] {
+    width: 30% !important;
+    height: auto !important;
+    top: 0 !important;
+    right: 0 !important;
+    opacity: 0.9;
+  }
+  .hero-image-container {
+    order: 2; /* Image comes after text */
+    z-index: 1;
+  }
+  .hero-image {
+    max-width: 220px;
+    position: relative;
+    top: 150px; /* Push image down below text */
+  }
+}
+
+/* Small phones (<=480px) */
+@media (max-width: 480px) {
+  .hero-header-logo { width: 26px; height: 26px; }
+  .hero-header-title { font-size: 1.15rem; }
+  .hero-text h1 { font-size: 1.9rem; }
+  .hero-subtext { font-size: 0.95rem; }
+  .hero-section img[alt="Guitar"] { width: 30% !important; }
+}
+
+/* Small mobile devices */
+@media (max-width: 400px) {
+  .hero-section {
+    flex-direction: column;
+    position: relative;
+  }
+  .hero-header-bar {
+    order: 1; /* Header comes first */
+    position: relative;
+    z-index: 3;
+    justify-content: flex-start;
+  }
+  .hero-content {
+    order: 2; /* Content comes after header */
+    position: relative;
+    z-index: 3;
+    text-align: left;
+  }
+  .hero-text {
+    order: 1; /* Text comes before image */
+    text-align: left;
+  }
+  .hero-text h1 {
+    font-size: 1.8rem;
+  }
+  .hero-subtext {
+    font-size: 0.9rem;
+  }
+  /* Further reduce image footprint on very small screens */
+  .hero-section img[alt="Guitar"] {
+    width: 28% !important;
+    height: auto !important;
+    top: 0 !important;
+    right: 0 !important;
+  }
+  .hero-image-container {
+    order: 2; /* Image comes after text */
+    z-index: 1;
+  }
+  .hero-image {
+    max-width: 180px;
+    position: relative;
+    top: 120px; /* Push image down below text */
   }
 }
 

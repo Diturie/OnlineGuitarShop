@@ -1,3 +1,4 @@
+/* Main brands section container */
 .brands-section {
   background: #fff;
   padding: 60px 40px 40px 40px;
@@ -6,10 +7,14 @@
   box-sizing: border-box;
   text-align: center;
 }
+
+/* Wrapper for brands content */
 .brands-section-wrapper {
   margin-top: 64px; /* increased space below the photo */
   text-align: center;
 }
+
+/* Section title styling */
 .brands-title {
   font-size: 2.6rem;
   font-weight: 700;
@@ -20,9 +25,13 @@
   margin-top: -40px;
   
 }
+
+/* Highlight color for title emphasis */
 .brands-title .highlight {
   color: #ff6a00;
 }
+
+/* Section subtitle styling */
 .brands-subtitle {
   font-size: 1rem;
   color: #888;
@@ -30,12 +39,16 @@
   text-align: center;
   
 }
+
+/* Brands list container */
 .brands-list {
   display: flex;
   justify-content: center;
   gap: 48px;
   margin-top: 16px;
 }
+
+/* Grid layout for brand rows */
 .brands-logos-rows {
   display: flex;
   flex-direction: column;
@@ -43,6 +56,8 @@
   gap: 40px;
   margin-top: 20px;
 }
+
+/* Individual brand row */
 .brands-row {
   display: flex;
   justify-content: center;
@@ -50,6 +65,8 @@
   margin-bottom: 0;
   width: 100%;
 }
+
+/* Individual brand item container */
 .brand-item {
   display: flex;
   flex-direction: column;
@@ -58,6 +75,7 @@
   
 }
 
+/* Brand logo styling */
 .brand-logo {
   width: 80px;   /* make logos bigger */
   height: 80px;
@@ -69,10 +87,14 @@
   display: block;
   
 }
+
+/* Brand logo hover effects */
 .brand-logo:hover {
   opacity: 1;
   filter: grayscale(0);
 }
+
+/* Fallback text for brands without logos */
 .brand-fallback {
   width: 140px;
   height: 60px;
@@ -90,21 +112,119 @@
   letter-spacing: 1px;
   transition: color 0.2s, background 0.2s;
 }
+
+/* Clickable brand styling */
 .brand-clickable {
   cursor: pointer;
 }
+
+/* Brand hover and focus states */
 .brand-clickable:hover, .brand-clickable:focus {
   color: #ff6a00;
   background: #f6f6f6;
   outline: none;
 }
-@media (max-width: 900px) {
+
+/* Large tablets and small desktops */
+@media (max-width: 1200px) {
+  .brands-section {
+    padding: 50px 30px 30px 30px;
+  }
+  .brands-title {
+    font-size: 2.2rem;
+  }
   .brands-row {
-    gap: 24px;
+    gap: 80px;
+  }
+  .brand-fallback {
+    width: 120px;
+    height: 50px;
+    font-size: 1.5rem;
+  }
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+  .brands-section {
+    padding: 40px 20px 30px 20px;
+  }
+  .brands-title {
+    font-size: 2rem;
+    margin-top: -20px;
+  }
+  .brands-subtitle {
+    font-size: 0.95rem;
+    margin-bottom: 30px;
+  }
+  .brands-logos-rows {
+    gap: 30px;
+  }
+  .brands-row {
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .brand-logo, .brand-fallback, .brand-clickable {
+    width: 100px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+  .brand-fallback {
+    width: 100px;
+    height: 40px;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 600px) {
+  .brands-section {
+    padding: 30px 15px 20px 15px;
+  }
+  .brands-title {
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+  }
+  .brands-subtitle {
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+  }
+  .brands-logos-rows {
+    gap: 20px;
+  }
+  .brands-row {
+    gap: 20px;
+    flex-direction: column;
+    align-items: center;
   }
   .brand-logo, .brand-fallback, .brand-clickable {
     width: 80px;
     height: 32px;
     font-size: 1rem;
+  }
+  .brand-fallback {
+    width: 80px;
+    height: 32px;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 400px) {
+  .brands-section {
+    padding: 25px 10px 15px 10px;
+  }
+  .brands-title {
+    font-size: 1.6rem;
+  }
+  .brands-subtitle {
+    font-size: 0.85rem;
+  }
+  .brand-logo, .brand-fallback, .brand-clickable {
+    width: 70px;
+    height: 28px;
+    font-size: 0.9rem;
+  }
+  .brand-fallback {
+    width: 70px;
+    height: 28px;
   }
 }

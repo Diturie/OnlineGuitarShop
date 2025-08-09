@@ -11,6 +11,7 @@ import ModelsPage from './components/ModelsPage';
 import GuitarDetailsPage from './components/GuitarDetailsPage';
 import { LanguageProvider } from './i18n/LanguageContext';
 
+// GraphQL client configuration for API communication
 const client = new ApolloClient({
   uri: 'https://graphql-api-brown.vercel.app/api/graphql',
   cache: new InMemoryCache(),
@@ -23,6 +24,7 @@ function App() {
         <LanguageProvider>
           <div className="App">
             <Routes>
+              {/* Home page route with all main sections */}
               <Route path="/" element={
                 <>
                   <HeroPage />
@@ -32,7 +34,9 @@ function App() {
                   <Footer />
                 </>
               } />
+              {/* Brand models page route */}
               <Route path="/brand/:brandId" element={<ModelsPage />} />
+              {/* Individual guitar details page route */}
               <Route path="/brand/:brandId/model/:modelId" element={<GuitarDetailsPage />} />
             </Routes>
           </div>

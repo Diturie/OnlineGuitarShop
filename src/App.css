@@ -1,11 +1,9 @@
-/* App.css - Clean slate for layout */
+/* Main App container styles */
 .App {
-  min-height: 100vh;
-  background: #fff;
+  text-align: left;
   font-family: 'Satoshi', sans-serif;
-  width: 100%;
-  max-width: 100%;
+  color: #222;
+  background: #fff;
+  min-height: 100vh;
   overflow-x: hidden;
-  margin: 0;
-  padding: 0;
 }

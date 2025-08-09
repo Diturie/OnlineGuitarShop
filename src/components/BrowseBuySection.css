@@ -1,9 +1,11 @@
+/* Main browse and buy section container */
 .browse-buy-section {
   background: #fff;
   padding: 80px 0 80px 0;
   font-family: 'Satoshi', sans-serif;
 }
 
+/* Content wrapper with flexbox layout */
 .browse-buy-content {
   display: flex;
   align-items: center;
@@ -14,6 +16,7 @@
   gap: 120px;
 }
 
+/* Left side text content */
 .browse-buy-text {
   flex: 0 0 45%;
   text-align: left;
@@ -22,6 +25,7 @@
   order: 1;
 }
 
+/* Main heading styling */
 .browse-buy-text h2 {
   font-size: 3.5rem;
   font-weight: 300;
@@ -31,6 +35,7 @@
   text-align: left;
 }
 
+/* Custom title styling with special formatting */
 .browse-buy-title-custom {
   font-family: 'Satoshi', sans-serif;
   font-size: 3.8rem;
@@ -52,10 +57,12 @@
   color: #ff6a00;
 }
 
+/* Highlight color for emphasis */
 .browse-buy-text .highlight {
   color: #ff6a00;
 }
 
+/* App store badges container */
 .browse-buy-badges {
   display: flex;
   gap: 20px;
@@ -72,6 +79,8 @@
 .browse-buy-title-custom .shifted-2 {
   margin-left: 100px;
 }
+
+/* Store badge styling */
 .store-badge {
   height: 60px;
   width: auto;
@@ -84,6 +93,8 @@
   cursor: pointer;
   margin-top: 40px;
 }
+
+/* Right side phone mockups container */
 .browse-buy-phones-ellipse-wrapper {
   position: relative;
   flex: 0 0 55%;
@@ -95,6 +106,8 @@
   margin-top: 0; /* remove top margin */
   order: 2; /* place phones on the right */
 }
+
+/* Background ellipse styling */
 .ellipse-bg-img {
   position: absolute;
   left: 50%;
@@ -106,6 +119,8 @@
   pointer-events: none;
   user-select: none;
 }
+
+/* Phone mockup styling */
 .phone-mockup {
   position: relative;
   z-index: 2;
@@ -117,11 +132,221 @@
   transition: none;
   display: block;
 }
+
+/* Left phone positioning */
 .phone-mockup.left {
   margin-right: -70px;
   margin-top: -30px;
 }
+
+/* Right phone positioning */
 .phone-mockup.right {
   margin-left: -30px;
   margin-bottom: -70px;
+}
+
+/* Large tablets and small desktops */
+@media (max-width: 1200px) {
+  .browse-buy-section {
+    padding: 70px 0 70px 0;
+  }
+  .browse-buy-content {
+    gap: 80px;
+    padding: 0 30px;
+  }
+  .browse-buy-title-custom {
+    font-size: 3.2rem;
+  }
+  .browse-buy-phones-ellipse-wrapper {
+    min-width: 450px;
+    min-height: 450px;
+  }
+  .phone-mockup {
+    height: 550px;
+  }
+  .ellipse-bg-img {
+    width: 550px;
+    height: 380px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+  .browse-buy-section {
+    padding: 60px 0 60px 0;
+  }
+  .browse-buy-content {
+    flex-direction: column;
+    gap: 60px;
+    padding: 0 20px;
+    text-align: center;
+  }
+  .browse-buy-text {
+    flex: 0 0 100%;
+    text-align: center;
+    order: 2; /* Text comes after phone mockups */
+  }
+  .browse-buy-title-custom {
+    font-size: 2.8rem;
+    text-align: center;
+  }
+  .browse-buy-title-custom .shifted-1,
+  .browse-buy-title-custom .shifted-2 {
+    margin-left: 0;
+  }
+  .browse-buy-badges {
+    justify-content: center;
+    margin-top: 24px;
+  }
+  .store-badge {
+    height: 50px;
+    margin-top: 20px;
+  }
+  .browse-buy-phones-ellipse-wrapper {
+    flex: 0 0 100%;
+    min-width: 400px;
+    min-height: 400px;
+    order: 1; /* Phone mockups come first */
+  }
+  .phone-mockup {
+    height: 450px;
+  }
+  .ellipse-bg-img {
+    width: 450px;
+    height: 320px;
+  }
+  .phone-mockup.left {
+    margin-right: -50px;
+    margin-top: -20px;
+  }
+  .phone-mockup.right {
+    margin-left: -20px;
+    margin-bottom: -50px;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 600px) {
+  .browse-buy-section {
+    padding: 50px 0 50px 0;
+  }
+  .browse-buy-content {
+    gap: 40px;
+    padding: 0 15px;
+  }
+  .browse-buy-text {
+    order: 2; /* Text comes after phone mockups */
+  }
+  .browse-buy-title-custom {
+    font-size: 2.2rem;
+    line-height: 1.2;
+  }
+  .browse-buy-badges {
+    gap: 15px;
+    margin-top: 20px;
+  }
+  .store-badge {
+    height: 45px;
+    margin-top: 15px;
+  }
+  .browse-buy-phones-ellipse-wrapper {
+    min-width: 300px;
+    min-height: 300px;
+    order: 1; /* Phone mockups come first */
+  }
+  .phone-mockup {
+    height: 350px;
+  }
+  .ellipse-bg-img {
+    width: 350px;
+    height: 250px;
+  }
+  .phone-mockup.left {
+    margin-right: -30px;
+    margin-top: -15px;
+  }
+  .phone-mockup.right {
+    margin-left: -15px;
+    margin-bottom: -30px;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 400px) {
+  .browse-buy-section {
+    padding: 40px 0 40px 0;
+  }
+  .browse-buy-content {
+    gap: 30px;
+    padding: 0 10px;
+  }
+  .browse-buy-text {
+    order: 2; /* Text comes after phone mockups */
+  }
+  .browse-buy-title-custom {
+    font-size: 1.8rem;
+  }
+  .browse-buy-badges {
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .store-badge {
+    height: 40px;
+    margin-top: 12px;
+  }
+  .browse-buy-phones-ellipse-wrapper {
+    min-width: 250px;
+    min-height: 250px;
+    order: 1; /* Phone mockups come first */
+  }
+  .phone-mockup {
+    height: 280px;
+  }
+  .ellipse-bg-img {
+    width: 280px;
+    height: 200px;
+  }
+  .phone-mockup.left {
+    margin-right: -20px;
+    margin-top: -10px;
+  }
+  .phone-mockup.right {
+    margin-left: -10px;
+    margin-bottom: -20px;
+  }
+}
+
+/* Small laptops (1280px–1535px): scale heading and adjust line indents */
+@media (min-width: 1280px) and (max-width: 1535px) {
+  .browse-buy-title-custom { font-size: 3.4rem; }
+  .browse-buy-title-custom .shifted-1 { margin-left: 20px; }
+  .browse-buy-title-custom .shifted-2 { margin-left: 80px; }
+}
+
+/* Large desktops (1536px+): keep generous sizing */
+@media (min-width: 1536px) {
+  .browse-buy-title-custom { font-size: 3.9rem; }
+  .browse-buy-title-custom .shifted-1 { margin-left: 28px; }
+  .browse-buy-title-custom .shifted-2 { margin-left: 100px; }
+}
+
+/* Laptops/tablets (<=1024px): reduce size and indentation */
+@media (max-width: 1024px) {
+  .browse-buy-title-custom { font-size: 3rem; }
+  .browse-buy-title-custom .shifted-1 { margin-left: 16px; }
+  .browse-buy-title-custom .shifted-2 { margin-left: 60px; }
+}
+
+/* Tablets portrait (<=768px): stack and remove indentation */
+@media (max-width: 768px) {
+  .browse-buy-title-custom { font-size: 2.4rem; }
+  .browse-buy-title-custom .shifted-1,
+  .browse-buy-title-custom .shifted-2 { margin-left: 0; }
+}
+
+/* Small phones (<=480px): smaller heading */
+@media (max-width: 480px) {
+  .browse-buy-title-custom { font-size: 1.9rem; }
+  .browse-buy-title-custom .shifted-1,
+  .browse-buy-title-custom .shifted-2 { margin-left: 0; }
 }

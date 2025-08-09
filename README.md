@@ -1,46 +1,236 @@
-# Getting Started with Create React App
+#  VibeStrings - Online Guitar Shop
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern, responsive React application for browsing and exploring guitar brands and models. Built with TypeScript, GraphQL, and internationalization support.
 
-## Available Scripts
+##  Features
 
-In the project directory, you can run:
+- **Multi-language Support** - English, Macedonian, and Albanian
+- **Fully Responsive** - Works perfectly on desktop, tablet, and mobile
+- **Modern UI/UX** - Clean, intuitive design with smooth animations
+- **Advanced Filtering** - Search and filter guitar models by type
+- **GraphQL Integration** - Efficient data fetching from API
+- **Brand Showcase** - Explore different guitar brands
+- **Detailed Specifications** - Comprehensive guitar information
+- **Musician Profiles** - See which artists play specific models
 
-### `npm start`
+##  Quick Start
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+### Prerequisites
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+- **Node.js** (version 16 or higher)
+- **npm** or **yarn** package manager
 
-### `npm test`
+### Installation
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd OnlineGuitarShop
+   ```
 
-### `npm run build`
+2. **Install dependencies**
+   ```bash
+   npm install
+   # or
+   yarn install
+   ```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+3. **Start the development server**
+   ```bash
+   npm start
+   # or
+   yarn start
+   ```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+4. **Open your browser**
+   Navigate to [http://localhost:3000](http://localhost:3000)
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+##  Project Structure
 
-### `npm run eject`
+```
+src/
+├── components/          # React components
+│   ├── HeroPage.tsx     # Landing page hero section
+│   ├── BrandsSection.tsx # Guitar brands display
+│   ├── WhyVibeStrings.tsx # Features showcase
+│   ├── BrowseBuySection.tsx # App promotion
+│   ├── ModelsPage.tsx   # Guitar models listing
+│   ├── GuitarDetailsPage.tsx # Individual guitar details
+│   ├── Footer.tsx       # Footer with navigation
+│   └── Header.tsx       # Header component
+├── i18n/               # Internationalization
+│   └── LanguageContext.tsx # Language context and translations
+├── assets/             # Static assets
+│   ├── icons/          # SVG icons
+│   ├── images/         # Images and backgrounds
+│   ├── logos/          # Brand logos
+│   └── badges/         # App store badges
+└── App.tsx             # Main application component
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## 🌐 Available Languages
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- **English** (en) - Default language
+- **Македонски** (mk) - Macedonian
+- **Shqip** (al) - Albanian
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+Language can be changed using the dropdown in the footer.
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## 🛠️ Available Scripts
 
-## Learn More
+### Development
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+# Start development server
+npm start
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+# Run tests
+npm test
+
+# Build for production
+npm run build
+
+# Eject from Create React App (one-way operation)
+npm run eject
+```
+
+### Production
+
+```bash
+# Build the app for production
+npm run build
+
+# Serve the production build locally
+npx serve -s build
+```
+
+## 🔧 Configuration
+
+### Environment Variables
+
+Create a `.env` file in the root directory:
+
+```env
+REACT_APP_GRAPHQL_URL=https://graphql-api-brown.vercel.app/api/graphql
+```
+
+### API Configuration
+
+The app uses a GraphQL API for data fetching. The API endpoint is configured in `src/App.tsx`:
+
+```typescript
+const client = new ApolloClient({
+  uri: 'https://graphql-api-brown.vercel.app/api/graphql',
+  cache: new InMemoryCache(),
+});
+```
+
+## 📱 Responsive Design
+
+The application is fully responsive with breakpoints at:
+- **1200px** - Large tablets and small desktops
+- **900px** - Tablets
+- **600px** - Mobile devices
+- **400px** - Small mobile devices
+
+##  Customization
+
+### Fonts
+
+The app uses custom fonts:
+- **Playwrite Australia QLD** - For brand names (imported from Google Fonts)
+- **Satoshi** - Primary font family
+- **Material Icons** - For icons
+
+### Colors
+
+Primary color scheme:
+- **Primary Orange**: `#ff6a00`
+- **Text Dark**: `#222`
+- **Text Light**: `#888`
+- **Background**: `#fff`
+- **Dark Background**: `#121212`
+
+## 🔍 Key Features Explained
+
+### Home Page
+- **Hero Section**: Brand introduction with call-to-action
+- **Brands Section**: Grid display of available guitar brands
+- **Features Section**: Key benefits of using VibeStrings
+- **App Promotion**: Mobile app download section
+
+### Brand Models Page
+- **Filtering**: Search by name and filter by type
+- **Pagination**: Navigate through large model collections
+- **Responsive Grid**: Adapts to different screen sizes
+
+### Guitar Details Page
+- **Specifications Tab**: Technical details and specifications
+- **Musicians Tab**: Artists who play the specific model
+- **Image Gallery**: High-quality guitar images
+
+## 🚀 Deployment
+
+### Build for Production
+
+```bash
+npm run build
+```
+
+### Deploy to Vercel
+
+1. Install Vercel CLI:
+   ```bash
+   npm i -g vercel
+   ```
+
+2. Deploy:
+   ```bash
+   vercel
+   ```
+
+### Deploy to Netlify
+
+1. Build the project:
+   ```bash
+   npm run build
+   ```
+
+2. Drag the `build` folder to Netlify dashboard
+
+## 🐛 Troubleshooting
+
+### Common Issues
+
+1. **Port 3000 already in use**
+   ```bash
+   # Kill the process using port 3000
+   lsof -ti:3000 | xargs kill -9
+   ```
+
+2. **Node modules issues**
+   ```bash
+   # Clear npm cache and reinstall
+   npm cache clean --force
+   rm -rf node_modules package-lock.json
+   npm install
+   ```
+
+3. **GraphQL API not responding**
+   - Check internet connection
+   - Verify API endpoint is accessible
+   - Check browser console for errors
+
+##  Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+
+
+
+
+**Built with  using React, TypeScript, and GraphQL**

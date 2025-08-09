@@ -6,13 +6,15 @@ import facebookIcon from '../assets/icons/icon-facebook.svg';
 import './Footer.css';
 import { useLanguage } from '../i18n/LanguageContext';
 
+// Footer component with brand info, navigation links, social media, and language switcher
 const Footer: React.FC = () => {
   const { t, language, setLanguage } = useLanguage();
 
   return (
     <footer className="footer-section">
       <div className="footer-main">
-        <div className="footer-brand-contact" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', marginLeft: '-20px' }}>
+        {/* Left section: Brand information and contact details */}
+        <div className="footer-brand-contact">
           <div className="footer-brand">
             <img src={butterflyIcon} alt="VibeStrings Logo" className="footer-logo" />
             <span className="footer-title">VibeStrings</span>
@@ -28,21 +30,23 @@ const Footer: React.FC = () => {
             </div>
           </div>
         </div>
+
+        {/* Center section: Navigation links organized in columns */}
         <div className="footer-links">
           <div className="footer-column">
-            <div className="footer-heading">PAGES</div>
+            <div className="footer-heading">{t('pages')}</div>
             <a href="#">{t('store')}</a>
             <a href="#">{t('collections')}</a>
             <a href="#">{t('support')}</a>
           </div>
           <div className="footer-column">
-            <div className="footer-heading">PRODUCT</div>
-            <a href="#">Terms</a>
-            <a href="#">Privacy Policy</a>
-            <a href="#">Copyright</a>
+            <div className="footer-heading">{t('product')}</div>
+            <a href="#">{t('terms')}</a>
+            <a href="#">{t('privacyPolicy')}</a>
+            <a href="#">{t('copyright')}</a>
           </div>
-          <div className="footer-column" style={{ alignItems: 'flex-end' }}>
-            <div className="footer-heading" style={{ marginRight: '16px' }}>FOLLOW US</div>
+          <div className="footer-column">
+            <div className="footer-heading">{t('followUs')}</div>
             <div className="footer-social-icons">
               <a href="#" className="footer-social-icon" title="Facebook">
                 <img src={facebookIcon} alt="Facebook" style={{ width: '28px', height: '28px' }} />
@@ -56,23 +60,61 @@ const Footer: React.FC = () => {
             </div>
           </div>
         </div>
-        <div className="footer-social-icons">
-          {/* Removed social media links as icons are no longer available */}
-        </div>
-        <div className="footer-language-switcher" style={{ position: 'absolute', right: '-50px', top: '-5px', border: '2px solid #ccc', borderRadius: '8px', padding: '10px 22px', background: '#f5f5f5' }}>
-          <select
-            id="language-select"
-            value={language}
-            onChange={e => setLanguage(e.target.value as any)}
-            style={{ marginLeft: '0px', fontSize: '1.15rem', border: 'none', background: 'transparent', outline: 'none', color: '#222', fontWeight: 500 }}
-          >
-            <option value="en">English</option>
-            <option value="mk">Македонски</option>
-            <option value="al">Shqip</option>
-          </select>
+
+        {/* Right section: Language selection controls */}
+        <div className="footer-language-switcher" style={{ top: -6, right: 8 }}>
+                    <div style={{ display: 'flex', gap: '8px' }}>
+            <button
+              type="button"
+              onClick={() => setLanguage('al' as any)}
+              aria-pressed={language === 'al'}
+              style={{
+                width: 34, height: 34, minWidth: 34, minHeight: 34, borderRadius: '50%',
+                border: '2px solid #ff6a00', background: language === 'al' ? '#ff6a00' : '#fff',
+                color: language === 'al' ? '#fff' : '#ff6a00', display: 'inline-flex',
+                alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '0.85rem',
+                cursor: 'pointer', lineHeight: 1, padding: 0, boxSizing: 'border-box'
+              }}
+              title="Shqip"
+            >
+              AL
+            </button>
+            <button
+              type="button"
+              onClick={() => setLanguage('mk' as any)}
+              aria-pressed={language === 'mk'}
+              style={{
+                width: 34, height: 34, minWidth: 34, minHeight: 34, borderRadius: '50%',
+                border: '2px solid #ff6a00', background: language === 'mk' ? '#ff6a00' : '#fff',
+                color: language === 'mk' ? '#fff' : '#ff6a00', display: 'inline-flex',
+                alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '0.85rem',
+                cursor: 'pointer', lineHeight: 1, padding: 0, boxSizing: 'border-box'
+              }}
+              title="Македонски"
+            >
+              MK
+            </button>
+            <button
+              type="button"
+              onClick={() => setLanguage('en' as any)}
+              aria-pressed={language === 'en'}
+              style={{
+                width: 34, height: 34, minWidth: 34, minHeight: 34, borderRadius: '50%',
+                border: '2px solid #ff6a00', background: language === 'en' ? '#ff6a00' : '#fff',
+                color: language === 'en' ? '#fff' : '#ff6a00', display: 'inline-flex',
+                alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '0.85rem',
+                cursor: 'pointer', lineHeight: 1, padding: 0, boxSizing: 'border-box'
+              }}
+              title="English"
+            >
+              ENG
+            </button>
+          </div>
         </div>
       </div>
-      <div className="footer-bottom" style={{ marginTop: '40px', paddingBottom: '20px' }}>
+      
+      {/* Bottom section: Copyright information */}
+      <div className="footer-bottom">
         <div>© 2022 Copyright VibeStrings</div>
       </div>
     </footer>
